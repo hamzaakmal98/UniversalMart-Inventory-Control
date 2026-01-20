@@ -1,53 +1,91 @@
 # UniversalMart-InventoryManagementControl
 
-The Universal Mart E-commerce Management System is a comprehensive software solution that automates and optimizes various aspects of the Universal Mart's e-commerce operations, from customer management to inventory and order processing. This system helps streamline day-to-day operations, ensuring efficiency in managing inventory, customer interactions, orders, and deliveries.
+## 
+A full-stack enterprise resource planning (ERP) "lite" system designed to automate the retail lifecycle. This project features a robust T-SQL backend with advanced security and a Python-based administrative interface.
 
-1. Customer Management:
-The Universal Mart E-commerce System allows for the efficient management of customer data, including contact information, transaction history, and customer feedback. This module helps provide a holistic view of each customer, enabling tailored communication and marketing strategies.
-Capabilities:
-Contact Management: Store and organize customer details like names, addresses, emails, and phone numbers.
-Transaction History: Monitor each customer's previous orders, purchase behavior, and overall transaction history to inform marketing and customer service decisions.
+``` mermaid
 
-2. Inventory Management:
-The system supports real-time inventory tracking, keeping stock levels accurate as products are added, sold, or returned. This ensures seamless management of the store’s products and eliminates the risk of stock shortages or overstocking.
-Capabilities:
-Stock Monitoring: Continuously monitor stock levels to provide real-time insights and automated reordering when necessary.
-Product Specifications: Track product attributes such as SKU, size, color, and description, making it easier to categorize and locate products.
+graph LR
+    User((Customer/Admin)) -->|Input Data| GUI[Python GUI Interface]
+    
+    subgraph Logic_Processing [System Modules]
+        GUI -->|Order Requests| Orders[Order Processing]
+        GUI -->|Update Stock| Inventory[Inventory Management]
+        GUI -->|Apply Code| Discounts[Discount Management]
+    end
 
-3. Order Processing:
-Universal Mart’s E-commerce System automates the order lifecycle, from order placement to fulfillment. This reduces manual labor, improves accuracy, and ensures timely processing of both individual and bulk orders.
-Capabilities:
-Automated Order Entry: Orders are automatically entered into the system, reducing human errors and speeding up the process.
-Order Tracking: Track the order status in real-time, giving customers up-to-date information from processing through delivery.
+    subgraph Database [SQL Server Backend]
+        Orders -->|Stored Procedures| SQL[(UniversalMart DB)]
+        Inventory -->|Triggers| SQL
+        Discounts -->|Functions| SQL
+        SQL -->|Encrypted Data| Security[Data Encryption Layer]
+    end
 
-4. Delivery Management:
-Delivery management is streamlined with tools for handling and tracking order deliveries. The system integrates logistical support to ensure timely delivery to customers.
-Capabilities:
-Delivery Tracking: Real-time tracking of shipments, from dispatch to delivery, with location updates and delivery times.
-Logistics Integration: Support for third-party shipping services for automating shipping labels, generating tracking numbers, and handling delivery schedules.
+    subgraph Analytics [Business Intelligence]
+        SQL -->|Raw Data| PowerBI[Power BI Dashboard]
+        PowerBI -->|Insights| User
+    end
 
-5. Billing System:
-The billing system handles both bulk and individual billing operations, ensuring accurate financial tracking for each transaction. This reduces the chances of billing errors and ensures transparency.
-Capabilities:
-Automated Billing: Generate invoices automatically for each order, including shipping costs, taxes, and applied discounts.
-Bulk Billing Support: Manage large invoices for B2B clients or special sales events, ensuring efficient handling of bulk transactions.
+    style GUI fill:#3776ab,color:#fff
+    style SQL fill:#CC2927,color:#fff
+    style PowerBI fill:#f2c811,color:#000
 
-6. Review System:
-The review system gathers and manages customer feedback on products and services. This allows Universal Mart to assess product performance and customer satisfaction, driving continuous improvement.
-Capabilities:
-Feedback Collection: Enable customers to provide reviews and ratings after product delivery.
-Feedback Analysis: Monitor customer reviews to identify product trends, service issues, and areas of improvement.
+```
+## 🛠️ Technical Tech Stack
 
-7. Discount Management:
-The system allows Universal Mart to calculate and manage discounts and promotions efficiently. This helps improve customer loyalty and boosts sales through promotional pricing.
-Capabilities:
-Promotional Pricing: Apply various discount models (e.g., percentage-based, Buy-One-Get-One offers) for specific sales periods or customer segments.
-Dynamic Discounts: Automatically adjust prices based on real-time stock levels, promotional events, or customer segments.
-Benefits of the Universal Mart E-commerce Management System:
-Operational Efficiency: Automating processes such as order processing, inventory management, and customer service improves overall efficiency and reduces manual workloads.
-Scalability: The system can scale with Universal Mart as the business grows, supporting increased numbers of products, customers, and orders.
-Customer Satisfaction: By offering real-time order tracking, personalized customer service, and prompt delivery, the system enhances customer satisfaction.
-Data-Driven Decisions: Through real-time reports and insights, the system enables data-driven decisions, allowing Universal Mart to optimize pricing, stock levels, and marketing efforts.
+    Database: Microsoft SQL Server (T-SQL)
 
+    Frontend: Python (Tkinter/GUI)
+
+    Analytics: Power BI (DAX)
+
+    Security: T-SQL Encryption Functions
+
+## 🏗️ Technical Highlights
+## 1. Advanced T-SQL Logic
+
+The backend is not just storage; it is an active logic engine:
+
+    Encrypted Data Handling: Implemented encryption functions and triggers to secure sensitive customer information at the database level.
+
+    Automated Inventory: Triggers manage real-time stock levels, ensuring data integrity across orders and returns.
+
+    Optimized Procedures: Stored procedures handle complex billing, bulk orders, and dynamic discount calculations.
+
+## 2. Full-Stack Integration
+
+    Python GUI: A dedicated interface (gui.py) allows administrators to interact with the SQL backend without writing queries.
+
+    BI Visualization: Includes a Power BI report (P4_Visualization.pbix) for real-time tracking of sales trends and stock health.
+
+## 📂Repository Structure
+
+    P4_Create_Table.sql: Core database schema and relationships.
+
+    Encryption Function Trigger Views Procedure.sql: Advanced database logic and security layer.
+
+    gui.py: Python-based administrative control panel.
+
+    P4_Visualization.pbix: Power BI data visualization suite.
+
+## 🚀Setup & Installation
+
+    Database: Execute the SQL scripts in SQL Server Management Studio (SSMS) to initialize the schema and logic.
+
+    Environment: Install required Python drivers (e.g., pyodbc).
+
+    Application: Configure the connection string in gui.py and execute the script.
+
+## Database Schema Overview
+
+The database is structured to maintain referential integrity while supporting complex retail workflows.
+
+    Customer Core: Centralizes contact information and acts as the parent for transaction and feedback data.
+
+    Inventory & Products: Tracks product specifications (SKU, size, color) and real-time stock levels.
+
+    Order Lifecycle: Connects customers to inventory through automated entry and status tracking.
+
+    Financials & Logistics: Manages the link between specific orders, their delivery status, and generated billing invoices.
 The Universal Mart E-commerce Management System empowers businesses to optimize operations, enhance customer experience, and drive sales, ensuring smooth, scalable, and efficient management of modern e-commerce activities.
 
